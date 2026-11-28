@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining CSDZ Zombie Escape…</title>
+<!-- Opens Steam even with JavaScript turned off -->
+<meta http-equiv="refresh" content="0; url=steam://connect/5.231.31.85:27015">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #0d0d10; color: #e9e9ee;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .card {
+    width: min(92vw, 420px); padding: 32px 28px; text-align: center;
+    background: #17171c; border: 1px solid #2a2a33; border-radius: 14px;
+  }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  p { margin: 0 0 22px; color: #a3a3ad; }
+  .btn {
+    display: block; width: 100%; padding: 13px; border-radius: 10px;
+    background: #c0392b; color: #fff; font-weight: 600; text-decoration: none;
+  }
+  .btn:hover { background: #d84636; }
+  .ip {
+    margin-top: 18px; padding: 10px; border-radius: 8px; background: #0d0d10;
+    font-family: ui-monospace, Consolas, monospace; cursor: pointer; user-select: all;
+  }
+  small { display: block; margin-top: 8px; color: #6f6f7a; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Opening Counter-Strike…</h1>
+  <p>Steam will ask to open the game. Allow it and you'll join the server.</p>
+
+  <a class="btn" href="steam://connect/5.231.31.85:27015">Join the server</a>
+
+  <div class="ip" id="ip" title="Click to copy">connect 5.231.31.85:27015</div>
+  <small id="hint">Nothing happened? Paste this into the CS console.</small>
+</main>
+
+<script>
+  // Open Steam straight away
+  window.location.href = "steam://connect/5.231.31.85:27015";
+
+  // Click the address to copy it
+  document.getElementById("ip").addEventListener("click", function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(this.textContent).then(function () {
+      document.getElementById("hint").textContent = "Copied. Paste it into the CS console.";
+    });
+  });
+</script>
+</body>
+</html>
